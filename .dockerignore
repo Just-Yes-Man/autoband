@@ -1,0 +1,22 @@
+# VCS
+.git/
+
+# Build outputs
+target/
+build/
+
+# IDE/editor
+.vscode/
+.idea/
+
+# Logs and env
+*.log*
+.env*
+
+# Java binaries
+*.class
+*.jar
+
+# Docker metadata
+Dockerfile*
+.dockerignore

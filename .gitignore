@@ -31,3 +31,17 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Java / Maven artifacts
+*.class
+*.jar
+
+# Runtime / environment
+*.log
+.env*
+
+# OS / temp files
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp

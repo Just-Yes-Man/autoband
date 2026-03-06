@@ -90,6 +90,17 @@
 - **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
 - **FR-005**: System MUST [behavior, e.g., "log all security events"]
 
+### Constitution-Derived Requirements *(mandatory)*
+
+- **CDR-001**: Feature MUST run on Java 21 with Spring Boot.
+- **CDR-002**: Protected endpoints MUST enforce HTTP Basic Authentication.
+- **CDR-003**: Persistent data MUST use PostgreSQL and define migration impact.
+- **CDR-004**: Local execution path MUST include Docker/Docker Compose for database
+  dependencies.
+- **CDR-005**: API changes MUST include OpenAPI/Swagger documentation updates.
+- **CDR-006**: Feature MUST define unit and integration test scope, including security
+  and persistence paths where applicable.
+
 *Example of marking unclear requirements:*
 
 - **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]

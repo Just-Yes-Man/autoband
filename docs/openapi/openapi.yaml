@@ -1,0 +1,545 @@
+openapi: 3.0.3
+info:
+  title: Autoband CRUD API
+  version: 0.1.0
+  description: CRUD paginado para clientes, modelos de producto y monitores de proceso.
+servers:
+  - url: /api/v1
+security:
+  - basicAuth: []
+paths:
+  /clientes:
+    get:
+      summary: Listar clientes paginados
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Size'
+      responses:
+        '200':
+          description: Pagina de clientes
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClientePage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    post:
+      summary: Crear cliente
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClienteCreateRequest'
+      responses:
+        '201':
+          description: Cliente creado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClienteResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /clientes/{id}:
+    get:
+      summary: Obtener cliente por id
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '200':
+          description: Cliente encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClienteResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    put:
+      summary: Actualizar cliente
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClienteUpdateRequest'
+      responses:
+        '200':
+          description: Cliente actualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClienteResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+    delete:
+      summary: Eliminar cliente (hard delete)
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '204':
+          description: Cliente eliminado
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /modelos-producto:
+    get:
+      summary: Listar modelos de producto paginados
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Size'
+        - name: activo
+          in: query
+          required: false
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: Pagina de modelos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModeloProductoPage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    post:
+      summary: Crear modelo de producto
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModeloProductoCreateRequest'
+      responses:
+        '201':
+          description: Modelo creado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModeloProductoResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /modelos-producto/{id}:
+    get:
+      summary: Obtener modelo de producto por id
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '200':
+          description: Modelo encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModeloProductoResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    put:
+      summary: Actualizar modelo de producto
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModeloProductoUpdateRequest'
+      responses:
+        '200':
+          description: Modelo actualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModeloProductoResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+    delete:
+      summary: Eliminar modelo de producto (hard delete)
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '204':
+          description: Modelo eliminado
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /monitores-proceso:
+    get:
+      summary: Listar monitores de proceso paginados
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Size'
+        - name: activo
+          in: query
+          required: false
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: Pagina de monitores
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MonitorProcesoPage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    post:
+      summary: Crear monitor de proceso
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MonitorProcesoCreateRequest'
+      responses:
+        '201':
+          description: Monitor creado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MonitorProcesoResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /monitores-proceso/{id}:
+    get:
+      summary: Obtener monitor de proceso por id
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '200':
+          description: Monitor encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MonitorProcesoResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    put:
+      summary: Actualizar monitor de proceso
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MonitorProcesoUpdateRequest'
+      responses:
+        '200':
+          description: Monitor actualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MonitorProcesoResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    delete:
+      summary: Eliminar monitor de proceso (hard delete)
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '204':
+          description: Monitor eliminado
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+components:
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int64
+    Page:
+      name: page
+      in: query
+      required: true
+      schema:
+        type: integer
+        minimum: 0
+    Size:
+      name: size
+      in: query
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 200
+
+  responses:
+    BadRequest:
+      description: Solicitud invalida
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Unauthorized:
+      description: Credenciales invalidas o ausentes
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    NotFound:
+      description: Recurso no encontrado
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Conflict:
+      description: Conflicto de unicidad
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+  schemas:
+    ErrorResponse:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+
+    PageMeta:
+      type: object
+      required: [page, size, totalElements, totalPages]
+      properties:
+        page:
+          type: integer
+        size:
+          type: integer
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+
+    ClienteCreateRequest:
+      type: object
+      required: [nombre, contrasena]
+      properties:
+        nombre:
+          type: string
+          maxLength: 120
+        contrasena:
+          type: string
+          minLength: 8
+          maxLength: 255
+
+    ClienteUpdateRequest:
+      type: object
+      required: [nombre]
+      properties:
+        nombre:
+          type: string
+          maxLength: 120
+        contrasena:
+          type: string
+          minLength: 8
+          maxLength: 255
+
+    ClienteResponse:
+      type: object
+      required: [id, nombre]
+      properties:
+        id:
+          type: integer
+          format: int64
+        nombre:
+          type: string
+
+    ClientePage:
+      type: object
+      required: [items, meta]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ClienteResponse'
+        meta:
+          $ref: '#/components/schemas/PageMeta'
+
+    ModeloProductoCreateRequest:
+      type: object
+      required: [tipo, qr, peso_esperado, color_esperado, altura_esperada]
+      properties:
+        tipo:
+          type: string
+          maxLength: 80
+        qr:
+          type: string
+          maxLength: 120
+        peso_esperado:
+          type: integer
+          minimum: 1
+        color_esperado:
+          type: string
+          maxLength: 40
+        altura_esperada:
+          type: integer
+          minimum: 1
+        activo:
+          type: boolean
+
+    ModeloProductoUpdateRequest:
+      type: object
+      required: [tipo, qr, peso_esperado, color_esperado, altura_esperada, activo]
+      properties:
+        tipo:
+          type: string
+          maxLength: 80
+        qr:
+          type: string
+          maxLength: 120
+        peso_esperado:
+          type: integer
+          minimum: 1
+        color_esperado:
+          type: string
+          maxLength: 40
+        altura_esperada:
+          type: integer
+          minimum: 1
+        activo:
+          type: boolean
+
+    ModeloProductoResponse:
+      type: object
+      required: [id, tipo, qr, peso_esperado, color_esperado, altura_esperada, activo, created_at]
+      properties:
+        id:
+          type: integer
+          format: int64
+        tipo:
+          type: string
+        qr:
+          type: string
+        peso_esperado:
+          type: integer
+        color_esperado:
+          type: string
+        altura_esperada:
+          type: integer
+        activo:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+
+    ModeloProductoPage:
+      type: object
+      required: [items, meta]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ModeloProductoResponse'
+        meta:
+          $ref: '#/components/schemas/PageMeta'
+
+    MonitorProcesoCreateRequest:
+      type: object
+      required: [nombre]
+      properties:
+        nombre:
+          type: string
+          maxLength: 100
+        canal:
+          type: string
+          maxLength: 30
+        activo:
+          type: boolean
+
+    MonitorProcesoUpdateRequest:
+      type: object
+      required: [nombre, canal, activo]
+      properties:
+        nombre:
+          type: string
+          maxLength: 100
+        canal:
+          type: string
+          maxLength: 30
+        activo:
+          type: boolean
+
+    MonitorProcesoResponse:
+      type: object
+      required: [id, nombre, canal, activo, created_at]
+      properties:
+        id:
+          type: integer
+          format: int64
+        nombre:
+          type: string
+        canal:
+          type: string
+        activo:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+
+    MonitorProcesoPage:
+      type: object
+      required: [items, meta]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/MonitorProcesoResponse'
+        meta:
+          $ref: '#/components/schemas/PageMeta'

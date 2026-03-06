@@ -17,12 +17,12 @@
   the iteration process.
 -->
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-**Project Type**: [e.g., library/cli/web-service/mobile-app/compiler/desktop-app or NEEDS CLARIFICATION]  
+**Language/Version**: [Java 21 by default; explain any exception]  
+**Primary Dependencies**: [Spring Boot (web, security, data-jpa), springdoc-openapi, others as needed]  
+**Storage**: [PostgreSQL required for persistent data; justify if N/A]  
+**Testing**: [JUnit + Spring Boot Test + integration tests (Testcontainers or Docker Compose)]  
+**Target Platform**: [Linux container/server runtime]
+**Project Type**: [backend web-service]  
 **Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
 **Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
 **Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
@@ -31,7 +31,11 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- Java runtime is Java 21 and implementation uses Spring Boot.
+- HTTP endpoints enforce Basic Authentication except explicit public endpoints.
+- PostgreSQL and Docker/Docker Compose impact is identified and planned.
+- OpenAPI/Swagger updates are scoped for all API contract changes.
+- Unit + integration test strategy covers security and data access paths.
 
 ## Project Structure
 
@@ -56,39 +60,25 @@ specs/[###-feature]/
 -->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
 src/
-├── models/
-├── services/
-├── cli/
-└── lib/
+├── main/
+│   ├── java/
+│   │   └── <base-package>/
+│   │       ├── config/
+│   │       ├── controller/
+│   │       ├── service/
+│   │       ├── repository/
+│   │       └── model/
+│   └── resources/
+│       └── application*.properties
+└── test/
+  └── java/
+    └── <base-package>/
 
-tests/
-├── contract/
-├── integration/
-└── unit/
+docker/
+└── [optional scripts/config]
 
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
-
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+docker-compose.yml
 ```
 
 **Structure Decision**: [Document the selected structure and reference the real
